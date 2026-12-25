@@ -29,6 +29,8 @@ Every number in the product is computed from that data - nothing is mocked.
 
 ## Highlights
 
+![The simplest model won. Cross-validated ROC AUC. On the test set the winner scores 0.790.](docs/diagrams/results.webp)
+
 - **One model, trained once, served instantly.** Logistic Regression / Random
  Forest / XGBoost are compared by cross-validated ROC-AUC; the winner is calibrated
  and serialized. The API and dashboard load pre-computed artifacts at startup - a
@@ -86,6 +88,8 @@ Honest 70 / 15 / 15 stratified split. Exact figures are regenerated into
 `ml/artifacts/metrics.json` on every training run.
 
 ## Architecture
+
+![How it works. 1,470 employees: 35 fields each. Three models: Compared by cross-validation. Calibration: A risk of 30% should mean 30%. SHAP: What pushed this person’s risk up or down. Action: A step that a manager can take.](docs/diagrams/how-it-works.webp)
 
 ```
  train once, offline load artifacts at startup
